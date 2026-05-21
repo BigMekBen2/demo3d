@@ -74,8 +74,8 @@ while (!Raylib.WindowShouldClose())
 
     if (Raylib.IsKeyDown(KeyboardKey.W)) newPos += forward * MOVE_SPEED * dt;
     if (Raylib.IsKeyDown(KeyboardKey.S)) newPos -= forward * MOVE_SPEED * dt;
-    if (Raylib.IsKeyDown(KeyboardKey.D)) newPos += right   * MOVE_SPEED * dt;
-    if (Raylib.IsKeyDown(KeyboardKey.A)) newPos -= right   * MOVE_SPEED * dt;
+    if (Raylib.IsKeyDown(KeyboardKey.A)) newPos += right   * MOVE_SPEED * dt;
+    if (Raylib.IsKeyDown(KeyboardKey.D)) newPos -= right   * MOVE_SPEED * dt;
 
     float limit = HALF_WORLD - PLAYER_RADIUS;
     newPos.X = Math.Clamp(newPos.X, -limit, limit);
@@ -102,8 +102,8 @@ while (!Raylib.WindowShouldClose())
         }
     }
 
-    yaw   -= lookDelta[0];
-    yaw   += lookDelta[1];
+    yaw   += lookDelta[0];
+    yaw   -= lookDelta[1];
     pitch += lookDelta[2];
     pitch -= lookDelta[3];
     pitch = Math.Clamp(pitch, -89f * MathF.PI / 180f, 89f * MathF.PI / 180f);
